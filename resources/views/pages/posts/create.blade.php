@@ -12,12 +12,9 @@
                     <label for="title" class="block text-sm font-medium text-gray-700">
                         タイトル <span class="text-red-500">*</span>
                     </label>
-                    <input type="text"
-                           id="title"
-                           name="title"
-                           value="{{ old('title') }}"
-                           class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 @error('title') border-red-500 @enderror"
-                           required>
+                    <input type="text" id="title" name="title" value="{{ old('title') }}"
+                        class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 @error('title') border-red-500 @enderror"
+                        required>
                     @error('title')
                         <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
                     @enderror
@@ -25,10 +22,8 @@
 
                 <div>
                     <label for="description" class="block text-sm font-medium text-gray-700">概要</label>
-                    <textarea id="description"
-                              name="description"
-                              rows="3"
-                              class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 @error('description') border-red-500 @enderror">{{ old('description') }}</textarea>
+                    <textarea id="description" name="description" rows="3"
+                        class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 @error('description') border-red-500 @enderror">{{ old('description') }}</textarea>
                     @error('description')
                         <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
                     @enderror
@@ -36,12 +31,9 @@
 
                 <div>
                     <label for="tag" class="block text-sm font-medium text-gray-700">タグ</label>
-                    <input type="text"
-                           id="tag"
-                           name="tag"
-                           value="{{ old('tag') }}"
-                           placeholder="タグ1,タグ2,タグ3"
-                           class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 @error('tag') border-red-500 @enderror">
+                    <input type="text" id="tag" name="tag" value="{{ old('tag') }}"
+                        placeholder="タグ1,タグ2,タグ3"
+                        class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 @error('tag') border-red-500 @enderror">
                     <p class="mt-2 text-sm text-gray-500">カンマ区切りで入力してください</p>
                     @error('tag')
                         <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
@@ -52,24 +44,24 @@
                     <label for="detail" class="block text-sm font-medium text-gray-700">
                         内容 (Markdown対応) <span class="text-red-500">*</span>
                     </label>
-                    <textarea id="detail"
-                              name="detail"
-                              rows="15"
-                              class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 font-mono @error('detail') border-red-500 @enderror"
-                              required>{{ old('detail') }}</textarea>
-                    <p class="mt-2 text-sm text-gray-500">Markdown記法で記述できます。最大100,000文字</p>
-                    @error('detail')
-                        <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
-                    @enderror
+                    <textarea id="detail" name="detail" rows="15" maxlength="100000"
+                        class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 font-mono"
+                        required></textarea>
+
+                    <!-- 文字数カウント表示 -->
+                    <div class="mt-2 flex justify-between items-center">
+                        <p class="text-sm text-gray-500">Markdown記法で記述できます。最大100,000文字</p>
+                        <div class="text-sm">
+                            <span id="charCount" class="text-gray-600">0</span>
+                            <span class="text-gray-400"> / 100,000文字</span>
+                        </div>
+                    </div>
                 </div>
 
                 <div class="flex items-center">
-                    <input type="checkbox"
-                           id="is_open"
-                           name="is_open"
-                           value="1"
-                           {{ old('is_open', true) ? 'checked' : '' }}
-                           class="rounded border-gray-300 text-blue-600 shadow-sm focus:border-blue-500 focus:ring-blue-500">
+                    <input type="checkbox" id="is_open" name="is_open" value="1"
+                        {{ old('is_open', true) ? 'checked' : '' }}
+                        class="rounded border-gray-300 text-blue-600 shadow-sm focus:border-blue-500 focus:ring-blue-500">
                     <label for="is_open" class="ml-2 block text-sm text-gray-700">
                         一覧画面に表示する
                     </label>
@@ -79,11 +71,9 @@
                     <label for="password" class="block text-sm font-medium text-gray-700">
                         パスワード <span class="text-red-500">*</span>
                     </label>
-                    <input type="password"
-                           id="password"
-                           name="password"
-                           class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 @error('password') border-red-500 @enderror"
-                           required>
+                    <input type="password" id="password" name="password"
+                        class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 @error('password') border-red-500 @enderror"
+                        required>
                     <p class="mt-2 text-sm text-gray-500">編集・削除時に必要になります</p>
                     @error('password')
                         <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
@@ -93,15 +83,14 @@
                 <!-- 利用規約同意チェック -->
                 <div class="bg-gray-50 border border-gray-200 rounded-lg p-4">
                     <div class="flex items-start">
-                        <input type="checkbox"
-                               id="agree_terms"
-                               name="agree_terms"
-                               value="1"
-                               {{ old('agree_terms') ? 'checked' : '' }}
-                               class="mt-1 rounded border-gray-300 text-blue-600 shadow-sm focus:border-blue-500 focus:ring-blue-500 @error('agree_terms') border-red-500 @enderror"
-                               required>
+                        <input type="checkbox" id="agree_terms" name="agree_terms" value="1"
+                            {{ old('agree_terms') ? 'checked' : '' }}
+                            class="mt-1 rounded border-gray-300 text-blue-600 shadow-sm focus:border-blue-500 focus:ring-blue-500 @error('agree_terms') border-red-500 @enderror"
+                            required>
                         <label for="agree_terms" class="ml-3 block text-sm text-gray-700">
-                            <button type="button" onclick="openTermsModal()" class="text-blue-600 hover:text-blue-800 underline">利用規約</button>に同意する <span class="text-red-500">*</span>
+                            <button type="button" onclick="openTermsModal()"
+                                class="text-blue-600 hover:text-blue-800 underline">利用規約</button>に同意する <span
+                                class="text-red-500">*</span>
                         </label>
                     </div>
                     @error('agree_terms')
@@ -114,11 +103,11 @@
 
                 <div class="flex justify-end space-x-3">
                     <a href="{{ route('posts.index') }}"
-                       class="inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        class="inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500">
                         戻る
                     </a>
                     <button type="submit"
-                            class="inline-flex items-center px-4 py-2 bg-blue-600 text-white text-sm font-medium rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        class="inline-flex items-center px-4 py-2 bg-blue-600 text-white text-sm font-medium rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500">
                         作成する
                     </button>
                 </div>
@@ -182,14 +171,16 @@
 
     <!-- 利用規約モーダル -->
     <div id="termsModal" class="fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full hidden z-50">
-        <div class="relative top-16 mx-auto p-4 border w-11/12 sm:w-3/4 md:w-2/3 lg:w-1/2 xl:w-2/5 shadow-lg rounded-md bg-white max-w-2xl">
+        <div
+            class="relative top-16 mx-auto p-4 border w-11/12 sm:w-3/4 md:w-2/3 lg:w-1/2 xl:w-2/5 shadow-lg rounded-md bg-white max-w-2xl">
             <div class="mt-2">
                 <!-- モーダルヘッダー -->
                 <div class="flex justify-between items-center pb-3 border-b">
                     <h3 class="text-lg font-medium text-gray-900">利用規約</h3>
                     <button type="button" onclick="closeTermsModal()" class="text-gray-400 hover:text-gray-600">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M6 18L18 6M6 6l12 12"></path>
                         </svg>
                     </button>
                 </div>
@@ -256,11 +247,11 @@
                 <!-- モーダルフッター -->
                 <div class="flex justify-end pt-3 border-t mt-3 space-x-2">
                     <button type="button" onclick="acceptTerms()"
-                            class="px-3 py-2 bg-blue-600 text-white text-xs font-medium rounded-md hover:bg-blue-700">
+                        class="px-3 py-2 bg-blue-600 text-white text-xs font-medium rounded-md hover:bg-blue-700">
                         同意して閉じる
                     </button>
                     <button type="button" onclick="closeTermsModal()"
-                            class="px-3 py-2 bg-gray-300 text-gray-700 text-xs font-medium rounded-md hover:bg-gray-400">
+                        class="px-3 py-2 bg-gray-300 text-gray-700 text-xs font-medium rounded-md hover:bg-gray-400">
                         閉じる
                     </button>
                 </div>
@@ -269,6 +260,37 @@
     </div>
 
     <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const textarea = document.getElementById('detail');
+            const charCount = document.getElementById('charCount');
+            const maxLength = 100000;
+
+            // 文字数を更新する関数
+            function updateCharCount() {
+                const currentLength = textarea.value.length;
+                charCount.textContent = currentLength.toLocaleString();
+
+                // 文字数に応じて色を変更
+                if (currentLength > maxLength * 0.9) {
+                    charCount.className = 'text-red-600 font-semibold';
+                } else if (currentLength > maxLength * 0.8) {
+                    charCount.className = 'text-yellow-600 font-semibold';
+                } else {
+                    charCount.className = 'text-gray-600';
+                }
+            }
+
+            // リアルタイム更新
+            textarea.addEventListener('input', updateCharCount);
+            textarea.addEventListener('paste', function() {
+                // ペースト後に少し遅延してカウント更新
+                setTimeout(updateCharCount, 10);
+            });
+
+            // 初期値設定
+            updateCharCount();
+        });
+
         function openTermsModal() {
             document.getElementById('termsModal').classList.remove('hidden');
             document.body.style.overflow = 'hidden';
