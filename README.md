@@ -1,2 +1,2 @@
 
-![alt text](pgadmin.png)# nanashi-docs
+# nanashi-docs
