@@ -134,24 +134,45 @@
                         <div>
                             <h4 class="text-sm font-medium text-gray-900 mb-2">見出し</h4>
                             <pre class="bg-gray-50 p-3 rounded text-sm"><code># 見出し1
-## 見出し2
-### 見出し3</code></pre>
+            ## 見出し2
+            ### 見出し3</code></pre>
                         </div>
                         <div>
                             <h4 class="text-sm font-medium text-gray-900 mb-2">強調</h4>
                             <pre class="bg-gray-50 p-3 rounded text-sm"><code>**太字**
-*斜体*
-`コード`</code></pre>
+            *斜体*
+            `コード`</code></pre>
                         </div>
                         <div>
-                            <h4 class="text-sm font-medium text-gray-900 mb-2">リスト</h4>
-                            <pre class="bg-gray-50 p-3 rounded text-sm"><code>- 項目1
-- 項目2
-  - サブ項目</code></pre>
+                            <h4 class="text-sm font-medium text-gray-900 mb-2">ルビ（読み仮名）</h4>
+                            <pre class="bg-gray-50 p-3 rounded text-sm"><code>｜漢字《かんじ》
+            ｜東京《とうきょう》
+            ｜日本《にほん》</code></pre>
                         </div>
                         <div>
                             <h4 class="text-sm font-medium text-gray-900 mb-2">リンク</h4>
                             <pre class="bg-gray-50 p-3 rounded text-sm"><code>[リンクテキスト](https://example.com)</code></pre>
+                        </div>
+                        <div>
+                            <h4 class="text-sm font-medium text-gray-900 mb-2">リスト</h4>
+                            <pre class="bg-gray-50 p-3 rounded text-sm"><code>- 項目1
+            - 項目2
+              - サブ項目</code></pre>
+                        </div>
+                        <div>
+                            <h4 class="text-sm font-medium text-gray-900 mb-2">コードブロック</h4>
+                            <pre class="bg-gray-50 p-3 rounded text-sm"><code>```
+            コードをここに書く
+            ```</code></pre>
+                        </div>
+                    </div>
+
+                    <!-- ルビの表示例 -->
+                    <div class="mt-6 p-4 bg-blue-50 rounded-lg">
+                        <h4 class="text-sm font-medium text-blue-900 mb-2">ルビの表示例</h4>
+                        <div class="text-sm text-blue-800">
+                            入力：<code>｜漢字《かんじ》を｜使用《しよう》します</code><br>
+                            表示：<ruby>漢字<rt>かんじ</rt></ruby>を<ruby>使用<rt>しよう</rt></ruby>します
                         </div>
                     </div>
                 </div>
