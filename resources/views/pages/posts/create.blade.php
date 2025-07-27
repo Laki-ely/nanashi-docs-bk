@@ -122,21 +122,33 @@
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div>
                             <h4 class="text-sm font-medium text-gray-900 mb-2">見出し</h4>
-                            <pre class="bg-gray-50 p-3 rounded text-sm"><code># 見出し1
-            ## 見出し2
-            ### 見出し3</code></pre>
+                            <pre class="bg-gray-50 p-3 rounded text-sm">
+                                <code>
+# 見出し1
+## 見出し2
+### 見出し3
+                                </code>
+                            </pre>
                         </div>
                         <div>
                             <h4 class="text-sm font-medium text-gray-900 mb-2">強調</h4>
-                            <pre class="bg-gray-50 p-3 rounded text-sm"><code>**太字**
-            *斜体*
-            `コード`</code></pre>
+                            <pre class="bg-gray-50 p-3 rounded text-sm">
+                                <code>
+**太字**
+*斜体*
+`コード`
+                                </code>
+                            </pre>
                         </div>
                         <div>
                             <h4 class="text-sm font-medium text-gray-900 mb-2">ルビ（読み仮名）</h4>
-                            <pre class="bg-gray-50 p-3 rounded text-sm"><code>｜漢字《かんじ》
-            ｜東京《とうきょう》
-            ｜日本《にほん》</code></pre>
+                            <pre class="bg-gray-50 p-3 rounded text-sm">
+                                <code>
+｜漢字《かんじ》
+｜東京《とうきょう》
+｜日本《にほん》
+                                </code>
+                            </pre>
                         </div>
                         <div>
                             <h4 class="text-sm font-medium text-gray-900 mb-2">リンク</h4>
@@ -144,15 +156,23 @@
                         </div>
                         <div>
                             <h4 class="text-sm font-medium text-gray-900 mb-2">リスト</h4>
-                            <pre class="bg-gray-50 p-3 rounded text-sm"><code>- 項目1
-            - 項目2
-              - サブ項目</code></pre>
+                            <pre class="bg-gray-50 p-3 rounded text-sm">
+                                <code>
+- 項目1
+- 項目2
+    - サブ項目
+                                </code>
+                            </pre>
                         </div>
                         <div>
                             <h4 class="text-sm font-medium text-gray-900 mb-2">コードブロック</h4>
-                            <pre class="bg-gray-50 p-3 rounded text-sm"><code>```
-            コードをここに書く
-            ```</code></pre>
+                            <pre class="bg-gray-50 p-3 rounded text-sm">
+                                <code>
+```
+コードをここに書く
+```
+                                </code>
+                            </pre>
                         </div>
                     </div>
 
